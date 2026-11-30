@@ -64,16 +64,6 @@ lcs: core/math/errors: TestSqrtError
 lcs: core/math/errors: TestWrapError
 lcs: core/math/math: TestRandomGenLimits
 lcs: core/multimedia/player_control: TestPlayerProperties
-lcs: core/network/network: TestNetwork13
-lcs: core/network/network: TestNetwork4
-lcs: core/network/network: TestOpenSocketFrom
-lcs: core/network/network: TestOpenSocketFromMultipleHostsSameAddress
-lcs: core/network/network: TestOpenSocketFromMultipleHostsSamePort
-lcs: core/network/network: TestOpenSocketFromSameHostDifferentPort
-lcs: core/network/network: TestOpenSocketFromWithAddress
-lcs: core/network/network: TestOpenSocketFromWithAddressAndPort
-lcs: core/network/network: TestOpenSocketFromWithLSOF
-lcs: core/network/network: TestPeerAddress
 lcs: core/printing/printing: TestOpenPrintingBadDest
 lcs: core/printing/printing: TestPDFPrinter
 lcs: core/strings/matchall: TestMatchAllErrors
@@ -82,4 +72,4 @@ lcs: core/strings/splittext: TestSplitTextErrors
 lcs: docs/validate-dictionary: TestDocsValidateDictionary
 lcs: docs/validate-dictionary: TestDocsValidateExtensionDocs
 lcs: extensions/libraries/javatest/tests/java: TestLoadJar
-lcs: liburl/status_codes: TestStatusCodes
+? lcs: liburl/status_codes: TestStatusCodes  # needs an outside web server: passes on GitHub's runners, fails without network
