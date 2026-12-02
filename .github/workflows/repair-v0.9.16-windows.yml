@@ -2,7 +2,7 @@ name: Repair v0.9.16 Windows ZIP
 
 on:
   push:
-    branches: [codex/repair-v0.9.16-windows]
+    tags: [repair-v0.9.16-windows]
 
 permissions:
   contents: write
