@@ -1,0 +1,28 @@
+name: Repair v0.9.16 Windows ZIP
+
+on:
+  push:
+    branches: [codex/repair-v0.9.16-windows]
+
+permissions:
+  contents: write
+
+jobs:
+  repair:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: SethMorrowSoftware/HyperXTalk
+    if: github.repository == 'SethMorrowSoftware/HyperXTalk'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package and publish the portable ZIP
+        shell: bash
+        run: |
+          gh release download v0.9.16 --pattern HyperXTalk-Windows-x86_64.zip --dir "$RUNNER_TEMP"
+          unzip -q "$RUNNER_TEMP/HyperXTalk-Windows-x86_64.zip" -d "$RUNNER_TEMP/engine"
+          archive="$RUNNER_TEMP/HyperXTalk-Windows-x86_64-Portable.zip"
+          python3 packaging/windows/build-portable.py "$RUNNER_TEMP/engine" "$archive"
+          unzip -tq "$archive"
+          unzip -Z1 "$archive" | grep -Fx 'Toolset/home.livecodescript'
+          gh release upload v0.9.16 "$archive"
